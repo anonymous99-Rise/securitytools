@@ -491,7 +491,7 @@
         "description": "A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools and more.",
         "watchers": 2826,
         "forks": 13952,
-        "stars": 234471,
+        "stars": 234473,
         "is_new": false
     },
     {
@@ -1659,9 +1659,9 @@
         "path": "projects/socials/recon/sherlock",
         "url": "https://github.com/sherlock-project/sherlock.git",
         "description": "Hunt down social media accounts by username across social networks",
-        "watchers": 1371,
+        "watchers": 1372,
         "forks": 10193,
-        "stars": 86903,
+        "stars": 86904,
         "is_new": false
     },
     {
@@ -1912,7 +1912,7 @@
         "url": "https://github.com/n8n-io/n8n.git",
         "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
         "watchers": 1138,
-        "forks": 59523,
+        "forks": 59524,
         "stars": 197389,
         "is_new": false
     },
@@ -2273,7 +2273,7 @@
         "description": "Infisical is the open-source platform for secrets, certificates, and privileged access management.",
         "watchers": 70,
         "forks": 2136,
-        "stars": 28289,
+        "stars": 28290,
         "is_new": false
     },
     {
