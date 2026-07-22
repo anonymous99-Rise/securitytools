@@ -96,7 +96,7 @@
             >
               {{ tag }}
               <i class="fas fa-filter" v-show="selectedTags.includes(tag)"></i>
-              <img v-if="repo.is_new" src="docs/new.gif" alt="New" class="new-badge" />
+              <img v-if="repo.is_new" src="new.gif" alt="New" class="new-badge" />
             </span>
           </td>
           <td><a :href="repo.url">{{ repo.url.split("/")[3]+ "/" + repo.url.split("/")[4].split(".")[0] }}</a></td>
