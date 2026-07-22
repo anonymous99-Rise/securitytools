@@ -17,14 +17,51 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: checkout the repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           submodules: true  # 确保子模块被初始化和更新
 
-      - name: Initialize and update submodules
+      - name: Initialize and update submodules (non-blocking)
+        id: submodule_status
         run: |
           git submodule init
-          git submodule update --init --recursive
+          # 使用 --jobs 4 并 continue-on-error，当子模块克隆失败时不退出
+          git submodule update --init --recursive --jobs 4 || {
+            echo "=== SUBMODULE_CLONE_FAILED=true" >> $GITHUB_ENV
+            echo "Some submodules failed to clone. Generating failure report..."
+          }
+
+      - name: Generate submodule status report
+        if: env.SUBMODULE_CLONE_FAILED == 'true'
+        run: |
+          echo "## Submodule Clone Failure Report" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "The following submodules failed to clone:" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          FAILED_MODULES=$(git submodule status 2>/dev/null | grep '^[-]' | awk '{print $2}')
+          if [ -z "$FAILED_MODULES" ]; then
+            # Fallback: check which submodule directories are empty or missing .git
+            for sm in $(git config --get-regexp 'submodule\..*\.url' | cut -d' ' -f1 | cut -d'.' -f2); do
+              sm_path=$(git config --get "submodule.$sm.path")
+              sm_url=$(git config --get "submodule.$sm.url")
+              if [ ! -d "$sm_path/.git" ] && [ ! -f "$sm_path/.git" ]; then
+                echo "- \`$sm_path\` - $sm_url (not found or empty)" >> $GITHUB_STEP_SUMMARY
+              fi
+            done
+          else
+            echo "$FAILED_MODULES" | while read -r sm; do
+              echo "- \`$sm\`" >> $GITHUB_STEP_SUMMARY
+            done
+          fi
+
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Action required:** Please verify the repository URLs are correct and the repositories still exist." >> $GITHUB_STEP_SUMMARY
+          echo "The workflow will continue with available submodules." >> $GITHUB_STEP_SUMMARY
+
+          # Also output to console
+          echo "⚠️  Submodule Clone Failures Detected"
+          echo "Please check the step summary for details."
 
       - name: run report generator
         run: |
