@@ -38,9 +38,7 @@ new Vue({
       },
     },
     async created() {
-      const response = await fetch(
-        "https://raw.githubusercontent.com/anonymous99-Rise/securitytools/main/docs/directory.json"
-      );
+      const response = await fetch("directory.json");
       this.data = await response.json();
     },
     methods: {
