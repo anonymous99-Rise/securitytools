@@ -11,16 +11,16 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" crossorigin="anonymous"/>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href="/favicon.ico"/>
+  <link rel="icon" type="image/png" href="favicon.ico"/>
   <meta property="og:title" content="SecurityTools" />
-  <meta property="og:image" content="/stls.png"/>
+  <meta property="og:image" content="stls.png"/>
   <meta property="og:url" content="https://tools.watchdawg.io" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="securitytools" />
   <meta name="twitter:image" content="stls.png" />
-  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ff0000">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#ff0000">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <style>
     .new-badge {
       margin-left: 5px;
@@ -96,7 +96,7 @@
             >
               {{ tag }}
               <i class="fas fa-filter" v-show="selectedTags.includes(tag)"></i>
-              <img v-if="repo.is_new" src="/docs/new.gif" alt="New" class="new-badge" />
+              <img v-if="repo.is_new" src="docs/new.gif" alt="New" class="new-badge" />
             </span>
           </td>
           <td><a :href="repo.url">{{ repo.url.split("/")[3]+ "/" + repo.url.split("/")[4].split(".")[0] }}</a></td>
