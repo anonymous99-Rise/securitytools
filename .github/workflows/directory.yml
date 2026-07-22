@@ -25,11 +25,15 @@ jobs:
         id: submodule_status
         run: |
           git submodule init
-          # 使用 --jobs 4 并 continue-on-error，当子模块克隆失败时不退出
-          git submodule update --init --recursive --jobs 4 || {
-            echo "=== SUBMODULE_CLONE_FAILED=true" >> $GITHUB_ENV
-            echo "Some submodules failed to clone. Generating failure report..."
-          }
+          git submodule update --init --recursive --jobs 4 || true
+
+          # Check for failed submodules (prefixed with - in git submodule status)
+          FAILED=$(git submodule status | grep '^[-]' | awk '{print $2}')
+          if [ -n "$FAILED" ]; then
+            echo "SUBMODULE_CLONE_FAILED=true" >> $GITHUB_ENV
+            echo "The following submodules failed to clone:" >&2
+            echo "$FAILED" >&2
+          fi
 
       - name: Generate submodule status report
         if: env.SUBMODULE_CLONE_FAILED == 'true'
